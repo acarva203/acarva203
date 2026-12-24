@@ -1,3 +1,11 @@
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=acarva203&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+## Aishwari Sirur
 
-![Metrics](https://raw.githubusercontent.com/acarva203/acarva203/main/github-metrics.svg)
+### CS @ UC Davis seeking AI, SWE, PM internships in SF Bay Area.
+
+[Portfolio](https://aishwari.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/aishwari-sirur)
+
+[![My GitHub pixel garden. A flower marks each active day, from blue for one contribution to gold for fifteen or more.](./pixel-garden.svg)](https://github.com/acarva203?tab=overview)
+
+### Most used languages
+
+<img src="./languages.svg" width="100%" height="64" alt="Most used languages by share of code" />
