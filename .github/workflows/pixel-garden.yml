@@ -1,0 +1,72 @@
+name: Pixel garden
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - pixel-garden.svg
+      - languages.svg
+      - github-metrics.svg
+  pull_request:
+    paths:
+      - .github/garden/**
+      - .github/workflows/pixel-garden.yml
+      - ReadMe.md
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the garden and language breakdown
+        run: node --test .github/garden/test.mjs
+      - name: Check the live contribution calendar and language data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node .github/garden/garden.mjs
+          node .github/garden/languages.mjs
+
+  refresh:
+    if: github.repository == 'acarva203/acarva203' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency:
+      group: pixel-garden
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read the latest profile files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Render the contribution calendar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/garden/garden.mjs
+      - name: Refresh the language bar from the latest metrics
+        # An upstream layout change should leave the previous bar in place and let the garden grow.
+        continue-on-error: true
+        run: node .github/garden/languages.mjs
+      - name: Save changed images
+        run: |
+          git add -- pixel-garden.svg languages.svg
+          if git diff --cached --quiet -- pixel-garden.svg languages.svg; then
+            echo 'Profile images are up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh profile images" -- pixel-garden.svg languages.svg
+          git push origin HEAD:main
