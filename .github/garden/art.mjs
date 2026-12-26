@@ -1,3 +1,5 @@
+import { flowers } from './flowers.mjs';
+
 // Original pixel garden. Geometry and CSS are self-contained in the generated SVG.
 export const animation = `.fl-gleam{animation:fl-glint var(--period,3.2s) ease-in-out var(--offset,-1s) infinite alternate}
 .fl-blink{animation:fl-nap 4.8s steps(1) infinite}
@@ -86,96 +88,9 @@ function sprite(parent, x, y, pixels, ink, scale = 1, extra = {}) {
 export function drawScene(svg, w, h) {
   const r = seeded(408);
   const defs = E(svg, 'defs');
-  const palette = [
-    ['#596cce', '#bdf6ff', '#8fbafa'],
-    ['#9562d0', '#f8e2ff', '#e2a2f6'],
-    ['#d35179', '#ffcfeb', '#ff89b4'],
-    ['#d06830', '#fff6a8', '#ffc34a'],
-  ];
-  const buds = [
-    [
-      '......hh......',
-      '.....hffh.....',
-      '.....lffl.....',
-      '...hhfyyfhh...',
-      '...hffyyffh...',
-      '...llffffll...',
-      '.....lffl.....',
-      '..g...ds...gg.',
-      '..sg..ds..gsg.',
-      '...sg.ds.gs...',
-      '....sgdsgs....',
-      '......ds......',
-      '......dd......',
-    ],
-    [
-      '.....hh.h.....',
-      '....hffffh....',
-      '...hlfffflh...',
-      '..hffhyyhffh..',
-      '..hffyccyffh..',
-      '..lffyyyyffl..',
-      '...llfhflll...',
-      '....lfffl..g..',
-      '.gg..lll..gs..',
-      '..sgg.ds.gss..',
-      '...ssgdsdg....',
-      '......ds......',
-      '......dd......',
-    ],
-    [
-      '....hh..hh....',
-      '...hffhhffh...',
-      '...hffffffl...',
-      '.hhffhyyhffhh.',
-      '.hfffyccyfffh.',
-      '.lfffyccyfffl.',
-      '..llffyyffll..',
-      '...hffllffh...',
-      '...lfl..lfl.g.',
-      '..g...ds..ggs.',
-      '.ggsg.ds.gss..',
-      '...ssgdsgs....',
-      '......ds......',
-    ],
-    [
-      '....h.h..h....',
-      '...hfhhfhfh...',
-      '..hhfffffffhh.',
-      '.hfllcyyccllh.',
-      '.lhfcyyoychfl.',
-      'hfffcyoocyfffh',
-      'lffflcooclfffl',
-      '.llfflccfflll.',
-      '..hffhffhffh..',
-      '..lfl.ff.lfl..',
-      '.g.l..ll..l.gg',
-      '.ssgg.ds.ggss.',
-      '...ssgdsgss...',
-      '......ds......',
-    ],
-  ];
-  palette.forEach(([l, hf, f], i) =>
-    sprite(
-      defs,
-      0,
-      0,
-      buds[i],
-      {
-        l,
-        h: hf,
-        f,
-        c: '#ffbb45',
-        y: '#fff494',
-        o: '#984132',
-        d: '#447553',
-        s: '#5bb77c',
-        g: '#a3df83',
-      },
-      1,
-      { id: 'as-px-b' + i },
-    ),
-  );
+  for (const { id, pixels, ink } of flowers) {
+    sprite(defs, 0, 0, pixels, ink, 1, { id, 'shape-rendering': 'crispEdges' });
+  }
   const px = E(svg, 'g', { 'shape-rendering': 'crispEdges' });
   const sky = gradient(defs, 'as-px-light', ['#292652', '#694581', '#ef8e9e', '#ffda9f']);
   box(px, 0, 0, w, h, '#122d30');

@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { E, grp, box, txt, use, animation, drawScene } from './art.mjs';
+import { flowerFor, flowers } from './flowers.mjs';
 
 const MS = 86_400_000;
 const dateKey = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -84,7 +85,7 @@ export function render(days, now = new Date()) {
   // Accommodates a leap year beginning on Saturday (54 partial/full weeks).
   const cols = Math.ceil(((end - start) / MS + offset) / 7);
   const w = 64 + cols * 16,
-    h = 320;
+    h = 340;
   const svg = E(null, 'svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     'xmlns:xlink': 'http://www.w3.org/1999/xlink',
@@ -99,7 +100,9 @@ export function render(days, now = new Date()) {
     svg,
     'desc',
     { id: 'description' },
-    'A cat sleeps under cherry trees. Each flower is one active day. Blue means one contribution, purple two to five, pink six to fourteen and gold fifteen or more.',
+    'A cat sleeps under cherry trees. Daily GitHub contributions by flower. ' +
+      flowers.map(({ name, range }) => name + ' ' + range).join(', ') +
+      '.',
   );
   E(svg, 'style', {}, animation);
   const scene = drawScene(svg, w, h);
@@ -119,16 +122,23 @@ export function render(days, now = new Date()) {
     if (!Number.isSafeInteger(n) || n < 0) throw new Error('No valid count for ' + key);
     total += n;
     const g = grp(scene, x, y, 1, 0, { id: 'day-' + key });
-    E(g, 'title', {}, n ? key + ' · ' + n + (n === 1 ? ' contribution' : ' contributions') : key);
+    const flower = flowerFor(n);
+    E(
+      g,
+      'title',
+      {},
+      flower
+        ? key + ' · ' + n + (n === 1 ? ' contribution' : ' contributions') + ' · ' + flower.name
+        : key,
+    );
     box(g, 0, 0, 14, 14, n ? '#25483f' : '#1d3d38', { rx: 2 });
-    if (n) {
+    if (flower) {
       active++;
-      const tier = n >= 15 ? 3 : n >= 6 ? 2 : n >= 2 ? 1 : 0;
       const parent =
         n >= 10
           ? E(g, 'g', { class: 'fl-lift', style: '--offset:-' + ((cell * 7) % 34) / 10 + 's' })
           : g;
-      use(parent, 'as-px-b' + tier);
+      use(parent, flower.id);
     } else if ((cell * 47) % 101 < 34) {
       for (const [cx, cy] of [
         [4, 6],
@@ -145,12 +155,20 @@ export function render(days, now = new Date()) {
   const blooms = active + (active === 1 ? ' day in bloom' : ' days in bloom');
   title.text = totals + ' · ' + blooms;
   const face = 'system-ui, sans-serif';
-  txt(svg, 22, 294, totals, 17, '#f3f7e9', 'start', 600, face);
-  txt(svg, w - 22, 294, blooms, 17, '#c1ddce', 'end', 500, face);
-  ['1', '2–5', '6–14', '15+'].forEach((label, i) => {
-    const x = w / 2 - 138 + i * 79;
-    use(svg, 'as-px-b' + i, x - 12, 272, 1.38);
-    txt(svg, x + 14, 290, label, 16, '#d8e6d6', 'start');
+  txt(svg, 24, 291, totals, 17, '#f3f7e9', 'start', 600, face);
+  txt(svg, 24, 316, blooms, 16, '#c1ddce', 'start', 500, face);
+  const spacing = (w - 282) / flowers.length;
+  flowers.forEach(({ id, name, range }, i) => {
+    const x = Math.round(264 + (i + 0.5) * spacing);
+    const item = E(svg, 'g', { id: 'key-' + id });
+    E(
+      item,
+      'title',
+      {},
+      name + ' · ' + range + (range === '1' ? ' contribution' : ' contributions'),
+    );
+    use(item, id, x - 14, 271, 2);
+    txt(item, x, 321, range, 16, '#e2efde');
   });
   return serialize(svg) + '\n';
 }

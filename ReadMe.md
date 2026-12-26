@@ -4,7 +4,7 @@
 
 [Portfolio](https://aishwari.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/aishwari-sirur)
 
-[![My GitHub pixel garden. A flower marks each active day, from blue for one contribution to gold for fifteen or more.](./pixel-garden.svg)](https://github.com/acarva203?tab=overview)
+[![My GitHub pixel garden. Daily contributions grow bluebells (1), lavender (2–3), daisies (4–6), tulips (7–9), poppies (10–14), sunflowers (15–24), lotuses (25–49), and moonflowers (50+).](./pixel-garden.svg)](https://github.com/acarva203?tab=overview)
 
 ### Most used languages
 

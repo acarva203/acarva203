@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { generate, loadDays, render } from './garden.mjs';
+import { flowers, flowerFor } from './flowers.mjs';
 import { languageShares, renderLanguages } from './languages.mjs';
 
 const now = new Date('2026-01-02T12:00:00Z');
@@ -85,21 +86,53 @@ test('a new active day adds one flower, additional contributions change the dail
   assert.equal(await sample([1, 0]), await sample([1, 0, 0], new Date('2026-01-03T08:20:00Z')));
 });
 
-test('flower colors track the four contribution ranges', async () => {
-  for (const [count, tier] of [
-    [1, 0],
-    [2, 1],
-    [5, 1],
-    [6, 2],
-    [14, 2],
-    [15, 3],
-    [120, 3],
-  ]) {
-    const day = (await sample([0, count]))
-      .split('id="day-2026-01-02"')[1]
-      .split('id="day-2026-01-03"')[0];
-    assert.ok(day.includes('xlink:href="#as-px-b' + tier + '"'));
+test('daily counts select the right species at every boundary', () => {
+  assert.equal(flowerFor(0), undefined);
+  const ranges = [
+    [1, 1, 'Bluebell'],
+    [2, 3, 'Lavender'],
+    [4, 6, 'Daisy'],
+    [7, 9, 'Tulip'],
+    [10, 14, 'Poppy'],
+    [15, 24, 'Sunflower'],
+    [25, 49, 'Lotus'],
+    [50, 999, 'Moonflower'],
+  ];
+  for (const [start, end, name] of ranges) {
+    assert.equal(flowerFor(start).name, name);
+    assert.equal(flowerFor(end).name, name);
   }
+});
+
+test('all eight flowers fit inside a day and use distinct silhouettes', () => {
+  assert.equal(new Set(flowers.map((f) => f.id)).size, 8);
+  const shapes = new Set();
+  for (const { pixels, ink } of flowers) {
+    assert.equal(pixels.length, 14);
+    for (const row of pixels) {
+      assert.equal(row.length, 14);
+      for (const c of row) if (c !== '.') assert.match(ink[c], /^#[a-f0-9]{6}$/i);
+    }
+    shapes.add(pixels.join('').replace(/[^.]/g, '*'));
+  }
+  assert.equal(shapes.size, 8);
+});
+
+test('flowers in the calendar match the legend and README description', async () => {
+  const now = new Date('2026-01-09T08:00Z');
+  const art = await sample([0, 1, 2, 4, 7, 10, 15, 25, 50], now);
+  const readme = await readFile(new URL('../../ReadMe.md', import.meta.url), 'utf8');
+  const labels = ['1', '2–3', '4–6', '7–9', '10–14', '15–24', '25–49', '50+'];
+  const cells = art.split('id="day-2026-01-');
+  assert.ok(!cells[1].includes('xlink:href="#bloom-'));
+  flowers.forEach(({ name, id, range }, i) => {
+    assert.equal(range, labels[i]);
+    assert.ok(readme.includes('(' + range + ')'));
+    assert.ok(cells[i + 2].includes(' · ' + name + '</title>'));
+    assert.ok(cells[i + 2].includes('xlink:href="#' + id + '"'));
+    assert.equal(art.split('xlink:href="#' + id + '"').length - 1, 2);
+    assert.ok(art.includes('>' + range + '</text>'));
+  });
 });
 
 test('year rollover, leap day and the last week all fit', async () => {
