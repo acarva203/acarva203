@@ -17,11 +17,11 @@ tspan { font-weight: 400; fill: #59636e }
 <g id="language-4"><circle cx="5" cy="-4" r="5" fill="#8b949e"/><text x="15">Other<tspan dx="5">7.7%</tspan></text></g>
 </defs>
 <g clip-path="url(#bar)">
-<rect x="0.000%" width="48.390%" height="8" fill="#3178c6"/>
-<rect x="48.630%" width="21.080%" height="8" fill="#3572A5"/>
-<rect x="69.950%" width="11.750%" height="8" fill="#f1e05a"/>
-<rect x="81.940%" width="10.120%" height="8" fill="#e34c26"/>
-<rect x="92.300%" width="7.700%" height="8" fill="#8b949e"/>
+<rect x="0.000%" width="48.385%" height="8" fill="#3178c6"/>
+<rect x="48.625%" width="21.072%" height="8" fill="#3572A5"/>
+<rect x="69.937%" width="11.761%" height="8" fill="#f1e05a"/>
+<rect x="81.938%" width="10.121%" height="8" fill="#e34c26"/>
+<rect x="92.299%" width="7.701%" height="8" fill="#8b949e"/>
 </g>
 <g class="wide"><use xlink:href="#language-0" x="0%" y="30"/><use xlink:href="#language-1" x="23%" y="30"/><use xlink:href="#language-2" x="42%" y="30"/><use xlink:href="#language-3" x="65%" y="30"/><use xlink:href="#language-4" x="83%" y="30"/></g>
 <g class="mobile"><use xlink:href="#language-0" x="0%" y="24"/><use xlink:href="#language-1" x="51%" y="24"/><use xlink:href="#language-2" x="0%" y="41"/><use xlink:href="#language-3" x="51%" y="41"/><use xlink:href="#language-4" x="0%" y="58"/></g>
