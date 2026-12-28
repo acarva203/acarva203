@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="64" role="img" aria-labelledby="title">
-<title id="title">TypeScript 45.0%, Python 20.0%, JavaScript 15.1%, HTML 11.6%, Other 8.2%</title>
+<title id="title">TypeScript 44.4%, Python 19.7%, JavaScript 15.7%, HTML 11.5%, Other 8.6%</title>
 <style>
 text { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328 }
 tspan { font-weight: 400; fill: #59636e }
@@ -10,18 +10,18 @@ tspan { font-weight: 400; fill: #59636e }
 </style>
 <defs>
 <clipPath id="bar"><rect width="100%" height="8" rx="4"/></clipPath>
-<g id="language-0"><circle cx="5" cy="-4" r="5" fill="#3178c6"/><text x="15">TypeScript<tspan dx="5">45.0%</tspan></text></g>
-<g id="language-1"><circle cx="5" cy="-4" r="5" fill="#3572A5"/><text x="15">Python<tspan dx="5">20.0%</tspan></text></g>
-<g id="language-2"><circle cx="5" cy="-4" r="5" fill="#f1e05a"/><text x="15">JavaScript<tspan dx="5">15.1%</tspan></text></g>
-<g id="language-3"><circle cx="5" cy="-4" r="5" fill="#e34c26"/><text x="15">HTML<tspan dx="5">11.6%</tspan></text></g>
-<g id="language-4"><circle cx="5" cy="-4" r="5" fill="#8b949e"/><text x="15">Other<tspan dx="5">8.2%</tspan></text></g>
+<g id="language-0"><circle cx="5" cy="-4" r="5" fill="#3178c6"/><text x="15">TypeScript<tspan dx="5">44.4%</tspan></text></g>
+<g id="language-1"><circle cx="5" cy="-4" r="5" fill="#3572A5"/><text x="15">Python<tspan dx="5">19.7%</tspan></text></g>
+<g id="language-2"><circle cx="5" cy="-4" r="5" fill="#f1e05a"/><text x="15">JavaScript<tspan dx="5">15.7%</tspan></text></g>
+<g id="language-3"><circle cx="5" cy="-4" r="5" fill="#e34c26"/><text x="15">HTML<tspan dx="5">11.5%</tspan></text></g>
+<g id="language-4"><circle cx="5" cy="-4" r="5" fill="#8b949e"/><text x="15">Other<tspan dx="5">8.6%</tspan></text></g>
 </defs>
 <g clip-path="url(#bar)">
-<rect x="0.000%" width="44.770%" height="8" fill="#3178c6"/>
-<rect x="45.010%" width="19.780%" height="8" fill="#3572A5"/>
-<rect x="65.030%" width="14.870%" height="8" fill="#f1e05a"/>
-<rect x="80.140%" width="11.390%" height="8" fill="#e34c26"/>
-<rect x="91.770%" width="8.230%" height="8" fill="#8b949e"/>
+<rect x="0.000%" width="44.160%" height="8" fill="#3178c6"/>
+<rect x="44.400%" width="19.500%" height="8" fill="#3572A5"/>
+<rect x="64.140%" width="15.500%" height="8" fill="#f1e05a"/>
+<rect x="79.880%" width="11.240%" height="8" fill="#e34c26"/>
+<rect x="91.360%" width="8.640%" height="8" fill="#8b949e"/>
 </g>
 <g class="wide"><use xlink:href="#language-0" x="0%" y="30"/><use xlink:href="#language-1" x="23%" y="30"/><use xlink:href="#language-2" x="42%" y="30"/><use xlink:href="#language-3" x="65%" y="30"/><use xlink:href="#language-4" x="83%" y="30"/></g>
 <g class="mobile"><use xlink:href="#language-0" x="0%" y="24"/><use xlink:href="#language-1" x="51%" y="24"/><use xlink:href="#language-2" x="0%" y="41"/><use xlink:href="#language-3" x="51%" y="41"/><use xlink:href="#language-4" x="0%" y="58"/></g>
