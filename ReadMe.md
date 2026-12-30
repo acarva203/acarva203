@@ -1,6 +1,6 @@
 ## Aishwari Sirur
 
-### CS @ UC Davis seeking AI, SWE, PM internships in SF Bay Area.
+### CS @ UC Davis seeking AI, PM internships in SF Bay Area.
 
 [Portfolio](https://aishwari.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/aishwari-sirur)
 
